@@ -10,3 +10,17 @@
     border-radius: var(--radius-card);
     background-color: var(--color-card);
 }
+
+.card--borderless {
+    border-color: transparent;
+}
+
+.card__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
