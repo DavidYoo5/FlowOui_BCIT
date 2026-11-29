@@ -8,6 +8,8 @@ import {
 import { Memo } from "@/components/patterns/memo/Memo";
 import { ProgressCard } from "@/components/patterns/progress-card/ProgressCard";
 import { FileText, ListChecks } from "lucide-react";
+import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
+import { JourneyStepper } from "@/components/patterns/journey-stepper/JourneyStepper";
 
 export function OverviewTemplate({
     profile,
@@ -17,6 +19,14 @@ export function OverviewTemplate({
     notifications,
     memo,
 }) {
+    const JOURNEY_STEPS = [
+        "Onboarding",
+        "Intake",
+        "documents",
+        "validation",
+        "applying",
+    ];
+
     return (
         <>
             <PageHeader
@@ -45,6 +55,24 @@ export function OverviewTemplate({
                     href="/client/checklist"
                     {...checklist}
                 />
+                <div className="client-overview__columns">
+                    <div className="client-overview__column">
+                        <CustomCard title="Your application journey">
+                            <div className="client-overview__journey">
+                                <JourneyStepper
+                                    steps={JOURNEY_STEPS}
+                                    currentStep={journeyStep}
+                                />
+                            </div>
+                        </CustomCard>
+                        <CustomCard
+                            title="Your application info"
+                            className="client-overview__info-card"
+                        >
+                            <ApplicationInfo profile={profile} />
+                        </CustomCard>
+                    </div>
+                </div>
             </div>
         </>
     );
