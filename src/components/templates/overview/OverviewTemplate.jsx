@@ -6,4 +6,19 @@ import {
     applicationLabel,
 } from "@/components/patterns/application-info/ApplicationInfo";
 
-export function OverviewTemplate({ profile }) {}
+export function OverviewTemplate({
+    profile,
+    intake,
+    checklist,
+    journeyStep,
+    notifications,
+}) {
+    return (
+        <>
+            <PageHeader
+                title={`Welcome back, ${profile.full_name.split(" ")[0]}`}
+                subtitle={applicationLabel(profile)}
+            />
+        </>
+    );
+}
