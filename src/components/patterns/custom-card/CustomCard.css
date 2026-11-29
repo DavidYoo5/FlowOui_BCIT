@@ -24,3 +24,17 @@
     font-weight: var(--font-weight-semibold);
     color: var(--color-foreground);
 }
+
+.card__icon svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+/* Element: title + action row (when `action` is passed) */
+.card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
