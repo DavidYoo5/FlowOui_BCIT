@@ -5,6 +5,9 @@ import {
     ApplicationInfo,
     applicationLabel,
 } from "@/components/patterns/application-info/ApplicationInfo";
+import { Memo } from "@/components/patterns/memo/Memo";
+import { ProgressCard } from "@/components/patterns/progress-card/ProgressCard";
+import { FileText, ListChecks } from "lucide-react";
 
 export function OverviewTemplate({
     profile,
@@ -12,6 +15,7 @@ export function OverviewTemplate({
     checklist,
     journeyStep,
     notifications,
+    memo,
 }) {
     return (
         <>
@@ -19,6 +23,29 @@ export function OverviewTemplate({
                 title={`Welcome back, ${profile.full_name.split(" ")[0]}`}
                 subtitle={applicationLabel(profile)}
             />
+
+            <div className="client-overview">
+                <Memo
+                    title="From FlowOui"
+                    robot
+                    avatarAlt="FlowOui"
+                    {...memo}
+                />
+                <ProgressCard
+                    icon={<FileText />}
+                    tone="lime"
+                    title="Client Intake"
+                    href="/client/intake"
+                    {...intake}
+                />
+                <ProgressCard
+                    icon={<ListChecks />}
+                    tone="sky"
+                    title="Document checklist"
+                    href="/client/checklist"
+                    {...checklist}
+                />
+            </div>
         </>
     );
 }
