@@ -15,8 +15,16 @@ export function CustomCard({
 
     return (
         <section className={`card ${borderClass} ${className}`}>
-            {icon && <span className="card__icon">{icon}</span>}
-            {title && <h2 className="card__title">{title}</h2>}
+            {title && (
+                <h2 className="card__title">
+                    {icon && (
+                        <span className="card__icon" aria-hidden="true">
+                            {icon}
+                        </span>
+                    )}
+                    {title}
+                </h2>
+            )}
             {children}
         </section>
     );
