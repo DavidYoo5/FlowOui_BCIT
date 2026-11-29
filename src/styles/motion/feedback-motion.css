@@ -1,0 +1,55 @@
+/*
+ * Feedback motion: things that appear because something happened (a message, a new item, a
+ * finished upload) or that show progress. Each runs when the element is added to the page.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---- Red "new" dot: pings three times so it's noticed, then rests ---- */
+    .unread-dot {
+        position: relative;
+    }
+
+    .unread-dot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-color: inherit;
+        animation: motion-ping 1.4s var(--motion-ease-out) 3;
+        pointer-events: none;
+    }
+
+    /* ---- Dialogs (memos, Request changes) ---- */
+    .memo-dialog:popover-open {
+        animation: motion-scale-in var(--motion-base) var(--motion-ease-out);
+    }
+
+    .memo-dialog:popover-open::backdrop {
+        animation: motion-fade-in var(--motion-base) var(--motion-ease-out);
+    }
+
+    /* ---- Memo speech bubbles grow from the avatar's side ---- */
+    .memo-bubble__body {
+        transform-origin: left bottom;
+        animation: motion-scale-in var(--motion-base) var(--motion-ease-out)
+            backwards;
+        animation-delay: 60ms;
+    }
+
+    .memo-bubble--right .memo-bubble__body {
+        transform-origin: right bottom;
+    }
+
+    /* ---- Progress fills sweep in from the left ---- */
+    .progress-bar__fill {
+        animation: motion-reveal-x 900ms var(--motion-ease-in-out) backwards;
+        animation-delay: 150ms;
+    }
+
+    /* ---- Unread / new feed items glow once so they stand out ---- */
+    .updates-feed__item--unread {
+        animation:
+            motion-settle var(--motion-base) var(--motion-ease-out) backwards,
+            motion-highlight 1.6s var(--motion-ease-out) 300ms;
+    }
+}
