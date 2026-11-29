@@ -1,0 +1,228 @@
+/* Staff review queue and review pages (app/staff/review/**).
+   Blocks: .review-queue, .review-notice, .review-tabs, .review-cell,
+   .review-page, .review-sections, .review-answers, .review-feedback, .review-tip, .review-list,
+   .review-actions, .review-preview, .review-dialog, .review-crumb */
+
+/* ---- Queue ---------------------------------------------------------------- */
+
+/* Block: .review-queue — the queue page body */
+.review-queue {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.review-queue__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.review-queue__table {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.review-queue__count {
+    padding: 0 var(--space-6);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.review-queue__next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.review-queue__next-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.review-queue__next-body {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-tabs — pill tabs (Pending / Reviewed, All types / Intake / Documents) */
+.review-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.review-tabs__tab {
+    padding: 0.625rem var(--space-10);
+    border-radius: var(--radius-card);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.review-tabs__tab:hover {
+    color: var(--color-foreground);
+}
+
+.review-tabs__tab:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.review-tabs__tab--active,
+.review-tabs__tab--active:hover {
+    background-color: var(--color-secondary);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+/* Block: .review-cell — title over a muted line in a table cell */
+.review-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.review-cell__title {
+    font-weight: var(--font-weight-semibold);
+}
+
+.review-cell__meta {
+    color: var(--color-muted-foreground);
+}
+
+/* ---- Review pages ---------------------------------------------------------- */
+
+/* Block: .review-crumb — "Review queue" link in the breadcrumb */
+.review-crumb {
+    color: var(--color-primary);
+}
+
+.review-crumb:hover {
+    text-decoration: underline;
+}
+
+/* Block: .review-page — three columns from 1024px: sections, answers, guidance */
+.review-page {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.review-page__muted {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-sections — the eight intake sections, current one underlined */
+.review-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.review-sections__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: fit-content;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 2px solid transparent;
+    color: var(--color-foreground);
+}
+
+.review-sections__link:hover {
+    color: var(--color-primary);
+}
+
+.review-sections__link--active {
+    border-bottom-color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.review-tip__title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+/* Block: .review-list — short bullet list */
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-actions — Back to queue on the left, decisions on the right */
+.review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+}
+
+.review-actions__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* Block: .review-preview — the uploaded PDF */
+.review-preview {
+    width: 100%;
+    height: 28rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-mist);
+}
+
+.review-preview--missing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 10rem;
+    padding: var(--space-6);
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+@media (min-width: 1024px) {
+    .review-page {
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 18rem);
+    }
+
+    /* Two previews side by side, guidance on the right */
+    .review-page:has(.review-page__preview + .review-page__preview) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 18rem);
+    }
+
+    /* Element: the guidance column stays in view while scrolling a long section */
+    .review-page__guide {
+        position: sticky;
+        top: var(--space-8);
+    }
+
+    /* Modifier: one preview (first upload) + guidance */
+    .review-page--wide {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    }
+}
+
+/* The right-hand column on the document review page: AI findings above the requirement */
+.review-page__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
