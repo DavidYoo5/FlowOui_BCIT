@@ -6,6 +6,7 @@ export function CustomCard({
     children,
     borderless = false,
     className = "",
+    icon,
 }) {
     //This means that if the borderless prop is true, the class "card--borderless" will be
     // added to the card's class list, otherwise it will be an empty string.
@@ -14,6 +15,7 @@ export function CustomCard({
 
     return (
         <section className={`card ${borderClass} ${className}`}>
+            {icon && <span className="card__icon">{icon}</span>}
             {title && <h2 className="card__title">{title}</h2>}
             {children}
         </section>
