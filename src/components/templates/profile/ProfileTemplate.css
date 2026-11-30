@@ -1,0 +1,37 @@
+/* Gurjot's css for the profile template page */
+
+/* Block - .profile-form — stacked cards for profile page - (ProfileTemplate.jsx) */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Mixed onto .form - will use a little less space than a full-page form */
+.profile-form__form {
+    gap: var(--space-4);
+}
+
+/* Fields in two columns from 768px */
+.profile-form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-6);
+}
+
+.profile-form__hint {
+    padding: 0 var(--space-4);
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.profile-form__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+    .profile-form__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
