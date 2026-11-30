@@ -1,6 +1,12 @@
 //Hye's Component"
 import "./PageHeader.css";
 
+// The title block at the top of every page (BEM block: .page-header).
+//   title      the page's <h1>
+//   subtitle   optional grey line under the title
+//   eyebrow    optional small line above the title, e.g. a client's application number
+//   actions    optional buttons on the right
+//   className  optional extra class so a page can adjust spacing, e.g. "intake-page__header"
 export function PageHeader({
     eyebrow,
     title,
