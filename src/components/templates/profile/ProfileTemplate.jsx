@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { COUNTRIES } from "@/data/countries";
+import { FactList } from "@/components/patterns/fact-list/FactList";
 import "./ProfileTemplate.css";
 
 
@@ -118,6 +119,14 @@ export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
                             </div>
                         </Form>
                 </CustomCard>
+
+                    {facts && (
+                        <CustomCard title="Your application">
+                            <FactList facts={facts} />
+                        </CustomCard>
+                    )}
+                
+
             </div>
 
         </>
