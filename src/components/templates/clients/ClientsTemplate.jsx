@@ -1,9 +1,20 @@
+// Owner: Hye
+
 import { MailPlus } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
+import { ClientTable } from "@/components/patterns/client-table/ClientTable";
+
 import { FilterBar } from "@/components/patterns/filter-bar/FilterBar";
 import { Button } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
 import { VISA_TYPES } from "@/lib/visa-types";
+
+// ClientsTemplate: All clients, the staff list of every client (uses .staff-page from staff.css)
+// Props
+// clients  the clients to show (already filtered by the page)
+// total    how many clients there are before filtering
+//  search   what's typed in the search box
+//  visa     the chosen visa type filter ("" = all)
 
 const VISA_OPTIONS = [
     { value: "", label: "All visa types" },
@@ -57,6 +68,14 @@ export function ClientsTemplate({ clients, total, search, visa }) {
                         `${plural(total)}. Highlighted rows don't have a visa type yet.`
                     )}
                 </p>
+                <ClientTable
+                    clients={clients}
+                    emptyMessage={
+                        filtered
+                            ? "No clients match these filters."
+                            : "No clients yet."
+                    }
+                />
             </div>
         </>
     );
