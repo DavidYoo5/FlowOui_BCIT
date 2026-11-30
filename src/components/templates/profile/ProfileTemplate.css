@@ -61,3 +61,17 @@
 .profile-form__hint--flush {
     padding: 0;
 }
+
+/* element: checkbox, label, hint for email notifications */
+.profile-form__toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    cursor: pointer;
+}
+
+.profile-form__toggle-label {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
