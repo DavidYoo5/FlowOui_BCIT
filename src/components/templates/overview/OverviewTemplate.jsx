@@ -25,9 +25,9 @@ export function OverviewTemplate({
     const JOURNEY_STEPS = [
         "Onboarding",
         "Intake",
-        "documents",
-        "validation",
-        "applying",
+        "Documents",
+        "Validation",
+        "Applying",
     ];
 
     const anyUnread = notifications.some((notice) => notice.unread);
