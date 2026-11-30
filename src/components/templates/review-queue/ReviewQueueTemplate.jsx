@@ -1,16 +1,66 @@
 // Owner: Alice
-import { ClipboardCheck, FileCheck, FileText } from "lucide-react";
+import {
+    ArrowUpRight,
+    ClipboardCheck,
+    FileCheck,
+    FileText,
+} from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
+import { CustomTable } from "@/components/patterns/data-table/CustomTable";
 import { StatsCard } from "@/components/patterns/stats-card/StatsCard";
+import { StatusPill } from "@/components/ui/StatusPill";
+import { TextLink } from "@/components/ui/TextLink";
 import "@/components/patterns/review/Review.css";
 
-export function ReviewQueueTemplate({ counts }) {
+const COLUMNS = [
+    { key: "client", header: "Client / application", width: "18%" },
+    { key: "submission", header: "Submission", width: "24%" },
+    { key: "when", header: "Received" },
+    { key: "assigned", header: "Assigned to" },
+    { key: "status", header: "Status", width: "16%" },
+    { key: "action", header: "Action", width: "17%" },
+];
+
+export function ReviewQueueTemplate({ items, counts }) {
+    // Each row property matches a column key above.
+    const rows = items.map((item) => ({
+        id: item.id,
+        client: (
+            <span className="review-cell">
+                <span className="review-cell__title">
+                    {item.client.full_name}
+                </span>
+                <span className="review-cell__meta">
+                    {item.client.application_ref}
+                </span>
+            </span>
+        ),
+        submission: (
+            <span className="review-cell">
+                <span className="review-cell__title">{item.title}</span>
+                <span className="review-cell__meta">{item.subtitle}</span>
+            </span>
+        ),
+        when: item.received,
+        assigned: item.assignedTo,
+        status: (
+            <StatusPill tone={item.status.tone}>{item.status.label}</StatusPill>
+        ),
+        action: (
+            <TextLink href={item.href}>
+                {item.kind === "intake" ? "Review intake" : "Review document"}
+                <ArrowUpRight aria-hidden />
+            </TextLink>
+        ),
+    }));
+
     return (
         <>
             <PageHeader
                 title="Review queue"
                 subtitle="Review intake answers and documents submitted by your clients."
             />
+
             <div className="review-queue">
                 <div className="staff-home__stats">
                     <StatsCard
@@ -31,6 +81,29 @@ export function ReviewQueueTemplate({ counts }) {
                         value={counts.intakes}
                         hint="Submitted intake forms"
                     />
+                </div>
+
+                <div className="review-queue__table">
+                    <CustomTable
+                        columns={COLUMNS}
+                        rows={rows}
+                        emptyMessage="Nothing here right now."
+                    />
+                    <p className="review-queue__count">
+                        {items.length}{" "}
+                        {items.length === 1 ? "submission" : "submissions"} ·
+                        One row per submitted item
+                    </p>
+                </div>
+
+                <div className="review-queue__next">
+                    <h2 className="review-queue__next-title">
+                        Next action: Your review
+                    </h2>
+                    <p className="review-queue__next-body">
+                        Completed reviews leave this list. Client requests stay
+                        attached to the relevant answer or document.
+                    </p>
                 </div>
             </div>
         </>
