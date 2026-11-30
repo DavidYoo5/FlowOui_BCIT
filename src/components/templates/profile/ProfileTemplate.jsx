@@ -1,6 +1,10 @@
 // This is Gurjot's Template - I will be working on the profle page 
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import "./ProfileTemplate.css";
+import { Camera } from "lucide-react";
+import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
+import { Avatar } from "@/components/ui/Avatar";
+import "./ProfileTemplate.css";
 
 
 export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
