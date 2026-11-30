@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { COUNTRIES } from "@/data/countries";
 import { FactList } from "@/components/patterns/fact-list/FactList";
+import { Checkbox } from "@/components/ui/Checkbox";
 import "./ProfileTemplate.css";
 
 
@@ -123,6 +124,27 @@ export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
                     {facts && (
                         <CustomCard title="Your application">
                             <FactList facts={facts} />
+                        </CustomCard>
+                    )}
+
+                     {!isStaff && (
+                        <CustomCard title="Email notifications">
+                            <label
+                                htmlFor="emailNotifications"
+                                className="profile-form__toggle"
+                            >
+                                <Checkbox id="emailNotifications" defaultChecked />
+                                <span>
+                                    <span className="profile-form__toggle-label">
+                                        Email me about updates
+                                    </span>
+                                    <span className="profile-form__hint profile-form__hint--flush">
+                                        New memos and replies from your case team,
+                                        document reviews, and when your application
+                                        moves to the next step.
+                                    </span>
+                                </span>
+                            </label>
                         </CustomCard>
                     )}
                 
