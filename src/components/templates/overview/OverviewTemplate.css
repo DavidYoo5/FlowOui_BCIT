@@ -9,7 +9,8 @@
 /* Journey + info on the left, notifications on the right (from 1024px) */
 .client-overview__columns {
     display: grid;
-    grid-template-columns: 1fr;
+    /* minmax(0, ...) lets the column shrink on phones, so the stepper scrolls instead */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
 }
 
