@@ -1,4 +1,6 @@
-// This is Gurjot's Template - I will be working on the profle page 
+// This is Gurjot's Template - I will be working on the profle page
+
+//all imports
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { Camera } from "lucide-react";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
@@ -12,16 +14,13 @@ import { COUNTRIES } from "@/data/countries";
 import { FactList } from "@/components/patterns/fact-list/FactList";
 import { Checkbox } from "@/components/ui/Checkbox";
 import "./ProfileTemplate.css";
-
+//all imports
 
 export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
-
-        const profileUrl = isStaff ? "/staff/profile" : "/client/profile";
+    const profileUrl = isStaff ? "/staff/profile" : "/client/profile";
 
     return (
-        
         <>
-
             <PageHeader title="My Profile" subtitle={subtitle} />
             <div className="profile-form">
                 <CustomCard title="Profile picture">
@@ -54,103 +53,132 @@ export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
                         </div>
                     </div>
                 </CustomCard>
-                     <CustomCard title="Personal details">
-                        <Form
-                            action={profileUrl}
-                            className="form profile-form__form"
-                        >
-                            <div className="profile-form__grid">
-                                <FormField id="fullName" label="Full name">
-                                    <Input
-                                        id="fullName"
-                                        autoComplete="name"
-                                        defaultValue={profile.full_name}
-                                        required
-                                    />
-                                </FormField>
-                                <FormField id="email" label="Email">
-                                    <Input
-                                        id="email"
-                                        type="email"
-                                        autoComplete="email"
-                                        defaultValue={profile.email}
-                                        required
-                                    />
-                                </FormField>
-                                <FormField id="phone" label="Phone">
-                                    <Input
-                                        id="phone"
-                                        type="tel"
-                                        defaultValue={profile.phone}
-                                        placeholder="6045550100"
-                                    />
-                                </FormField>
-                                <FormField
+                <CustomCard title="Personal details">
+                    <Form
+                        action={profileUrl}
+                        className="form profile-form__form"
+                    >
+                        <div className="profile-form__grid">
+                            <FormField id="fullName" label="Full name">
+                                <Input
+                                    id="fullName"
+                                    autoComplete="name"
+                                    defaultValue={profile.full_name}
+                                    required
+                                />
+                            </FormField>
+                            <FormField id="email" label="Email">
+                                <Input
+                                    id="email"
+                                    type="email"
+                                    autoComplete="email"
+                                    defaultValue={profile.email}
+                                    required
+                                />
+                            </FormField>
+                            <FormField id="phone" label="Phone">
+                                <Input
+                                    id="phone"
+                                    type="tel"
+                                    defaultValue={profile.phone}
+                                    placeholder="6045550100"
+                                />
+                            </FormField>
+                            <FormField
+                                id="country"
+                                label="Country of residence"
+                            >
+                                <Select
                                     id="country"
-                                    label="Country of residence"
+                                    defaultValue={profile.country}
                                 >
-                                    <Select
-                                        id="country"
-                                        defaultValue={profile.country}
-                                    >
-                                        <option value="">Choose a country</option>
-                                        {COUNTRIES.map((country) => (
-                                            <option key={country} value={country}>
-                                                {country}
-                                            </option>
-                                        ))}
-                                    </Select>
+                                    <option value="">Choose a country</option>
+                                    {COUNTRIES.map((country) => (
+                                        <option key={country} value={country}>
+                                            {country}
+                                        </option>
+                                    ))}
+                                </Select>
+                            </FormField>
+                            <FormField id="city" label="City">
+                                <Input id="city" defaultValue={profile.city} />
+                            </FormField>
+                            {isStaff && (
+                                <FormField id="jobTitle" label="Job title">
+                                    <Input
+                                        id="jobTitle"
+                                        defaultValue={profile.job_title}
+                                    />
                                 </FormField>
-                                <FormField id="city" label="City">
-                                    <Input id="city" defaultValue={profile.city} />
-                                </FormField>
-                                {isStaff && (
-                                    <FormField id="jobTitle" label="Job title">
-                                        <Input
-                                            id="jobTitle"
-                                            defaultValue={profile.job_title}
-                                        />
-                                    </FormField>
-                                )}
-                            </div>
-                            <div className="profile-form__actions">
-                                <Button type="submit" wide>
-                                    Save changes
-                                </Button>
-                            </div>
-                        </Form>
+                            )}
+                        </div>
+                        <div className="profile-form__actions">
+                            <Button type="submit" wide>
+                                Save changes
+                            </Button>
+                        </div>
+                    </Form>
                 </CustomCard>
 
-                    {facts && (
-                        <CustomCard title="Your application">
-                            <FactList facts={facts} />
-                        </CustomCard>
-                    )}
+                {facts && (
+                    <CustomCard title="Your application">
+                        <FactList facts={facts} />
+                    </CustomCard>
+                )}
 
-                     {!isStaff && (
-                        <CustomCard title="Email notifications">
-                            <label
-                                htmlFor="emailNotifications"
-                                className="profile-form__toggle"
-                            >
-                                <Checkbox id="emailNotifications" defaultChecked />
-                                <span>
-                                    <span className="profile-form__toggle-label">
-                                        Email me about updates
-                                    </span>
-                                    <span className="profile-form__hint profile-form__hint--flush">
-                                        New memos and replies from your case team,
-                                        document reviews, and when your application
-                                        moves to the next step.
-                                    </span>
+                {!isStaff && (
+                    <CustomCard title="Email notifications">
+                        <label
+                            htmlFor="emailNotifications"
+                            className="profile-form__toggle"
+                        >
+                            <Checkbox id="emailNotifications" defaultChecked />
+                            <span>
+                                <span className="profile-form__toggle-label">
+                                    Email me about updates
                                 </span>
-                            </label>
-                        </CustomCard>
-                    )}
-                
+                                <span className="profile-form__hint profile-form__hint--flush">
+                                    New memos and replies from your case team,
+                                    document reviews, and when your application
+                                    moves to the next step.
+                                </span>
+                            </span>
+                        </label>
+                    </CustomCard>
+                )}
 
+                <CustomCard title="Password">
+                    <Form
+                        action={profileUrl}
+                        className="form profile-form__form"
+                    >
+                        <div className="profile-form__grid">
+                            <FormField id="newPassword" label="New password">
+                                <Input
+                                    id="newPassword"
+                                    type="password"
+                                    autoComplete="new-password"
+                                />
+                            </FormField>
+                            <FormField
+                                id="confirmPassword"
+                                label="Confirm new password"
+                            >
+                                <Input
+                                    id="confirmPassword"
+                                    type="password"
+                                    autoComplete="new-password"
+                                />
+                            </FormField>
+                        </div>
+                        <div className="profile-form__actions">
+                            <Button type="submit" variant="secondary">
+                                Change password
+                            </Button>
+                        </div>
+                    </Form>
+                </CustomCard>
             </div>
-
         </>
     );
 }
