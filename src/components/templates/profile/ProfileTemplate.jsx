@@ -3,11 +3,21 @@ import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { Camera } from "lucide-react";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
 import { Avatar } from "@/components/ui/Avatar";
+import Form from "next/form";
+import { FormField } from "@/components/patterns/custom-form/FormField";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { COUNTRIES } from "@/data/countries";
 import "./ProfileTemplate.css";
 
 
 export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
+
+        const profileUrl = isStaff ? "/staff/profile" : "/client/profile";
+
     return (
+        
         <>
 
             <PageHeader title="My Profile" subtitle={subtitle} />
@@ -41,6 +51,72 @@ export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
                             </div>
                         </div>
                     </div>
+                </CustomCard>
+                     <CustomCard title="Personal details">
+                        <Form
+                            action={profileUrl}
+                            className="form profile-form__form"
+                        >
+                            <div className="profile-form__grid">
+                                <FormField id="fullName" label="Full name">
+                                    <Input
+                                        id="fullName"
+                                        autoComplete="name"
+                                        defaultValue={profile.full_name}
+                                        required
+                                    />
+                                </FormField>
+                                <FormField id="email" label="Email">
+                                    <Input
+                                        id="email"
+                                        type="email"
+                                        autoComplete="email"
+                                        defaultValue={profile.email}
+                                        required
+                                    />
+                                </FormField>
+                                <FormField id="phone" label="Phone">
+                                    <Input
+                                        id="phone"
+                                        type="tel"
+                                        defaultValue={profile.phone}
+                                        placeholder="6045550100"
+                                    />
+                                </FormField>
+                                <FormField
+                                    id="country"
+                                    label="Country of residence"
+                                >
+                                    <Select
+                                        id="country"
+                                        defaultValue={profile.country}
+                                    >
+                                        <option value="">Choose a country</option>
+                                        {COUNTRIES.map((country) => (
+                                            <option key={country} value={country}>
+                                                {country}
+                                            </option>
+                                        ))}
+                                    </Select>
+                                </FormField>
+                                <FormField id="city" label="City">
+                                    <Input id="city" defaultValue={profile.city} />
+                                </FormField>
+                                {isStaff && (
+                                    <FormField id="jobTitle" label="Job title">
+                                        <Input
+                                            id="jobTitle"
+                                            defaultValue={profile.job_title}
+                                        />
+                                    </FormField>
+                                )}
+                            </div>
+                            <div className="profile-form__actions">
+                                <Button type="submit" wide>
+                                    Save changes
+                                </Button>
+                            </div>
+                        </Form>
                 </CustomCard>
             </div>
 
