@@ -1,0 +1,18 @@
+/* Block: .page-header — title block on the left, actions on the right */
+
+.page-header {
+}
+
+.page-header__text {
+}
+
+.page-header__eyebrow {
+}
+
+/* Element: the page's <h1>, 32px bold navy */
+.page-header__title {
+}
+
+/* Element: the muted line under the title */
+.page-header__subtitle {
+}
