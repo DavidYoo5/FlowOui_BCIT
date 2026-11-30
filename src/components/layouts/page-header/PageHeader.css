@@ -1,18 +1,35 @@
 /* Block: .page-header — title block on the left, actions on the right */
 
 .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
 }
 
 .page-header__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
 }
 
 .page-header__eyebrow {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
 }
 
 /* Element: the page's <h1>, 32px bold navy */
 .page-header__title {
+    font-size: var(--font-size-3xl);
+    line-height: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
 }
 
 /* Element: the muted line under the title */
 .page-header__subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-muted-foreground);
 }

@@ -3,11 +3,11 @@ import "./PageHeader.css";
 
 export function PageHeader() {
     return (
-        <header>
-            <div>
-                <h1></h1>
+        <header className="page-header">
+            <div className="page-header_text">
+                <h1 className="page-header__title"></h1>
 
-                <p></p>
+                <p className="page-header__subtitle"></p>
             </div>
         </header>
     );
