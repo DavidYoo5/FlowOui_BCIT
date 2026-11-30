@@ -1,4 +1,5 @@
 // Owner: Alice
+import Link from "next/link";
 import {
     ArrowUpRight,
     ClipboardCheck,
@@ -21,7 +22,18 @@ const COLUMNS = [
     { key: "action", header: "Action", width: "17%" },
 ];
 
-export function ReviewQueueTemplate({ items, counts }) {
+const STATUS_TABS = [
+    ["pending", "Pending review"],
+    ["reviewed", "Reviewed"],
+];
+
+const TYPE_TABS = [
+    ["all", "All types"],
+    ["intake", "Intake"],
+    ["documents", "Documents"],
+];
+
+export function ReviewQueueTemplate({ items, counts, tab, type }) {
     // Each row property matches a column key above.
     const rows = items.map((item) => ({
         id: item.id,
@@ -81,6 +93,34 @@ export function ReviewQueueTemplate({ items, counts }) {
                         value={counts.intakes}
                         hint="Submitted intake forms"
                     />
+                </div>
+
+                <div className="review-queue__tabs">
+                    <nav aria-label="Review status" className="review-tabs">
+                        {STATUS_TABS.map(([id, label]) => (
+                            <Link
+                                key={id}
+                                href={`/staff/review?tab=${id}`}
+                                aria-current={tab === id ? "page" : undefined}
+                                className={`review-tabs__tab ${tab === id ? "review-tabs__tab--active" : ""}`}
+                            >
+                                {label}
+                            </Link>
+                        ))}
+                    </nav>
+
+                    <nav aria-label="Submission type" className="review-tabs">
+                        {TYPE_TABS.map(([id, label]) => (
+                            <Link
+                                key={id}
+                                href={`/staff/review?tab=${tab}&type=${id}`}
+                                aria-current={type === id ? "page" : undefined}
+                                className={`review-tabs__tab ${type === id ? "review-tabs__tab--active" : ""}`}
+                            >
+                                {label}
+                            </Link>
+                        ))}
+                    </nav>
                 </div>
 
                 <div className="review-queue__table">
