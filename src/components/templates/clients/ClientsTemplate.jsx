@@ -2,6 +2,7 @@ import { MailPlus } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { FilterBar } from "@/components/patterns/filter-bar/FilterBar";
 import { Button } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/TextLink";
 import { VISA_TYPES } from "@/lib/visa-types";
 
 const VISA_OPTIONS = [
@@ -10,7 +11,11 @@ const VISA_OPTIONS = [
     { value: "none", label: "No visa type yet" },
 ];
 
+const plural = (count) => `${count} ${count === 1 ? "client" : "clients"}`;
+
 export function ClientsTemplate({ clients, total, search, visa }) {
+    const filtered = Boolean(search || visa);
+
     return (
         <>
             <PageHeader
@@ -40,6 +45,18 @@ export function ClientsTemplate({ clients, total, search, visa }) {
                         },
                     ]}
                 />
+                <p className="staff-page__muted">
+                    {filtered ? (
+                        <>
+                            Showing {clients.length} of {plural(total)}.{" "}
+                            <TextLink href="/staff/clients" size="sm">
+                                Clear filters
+                            </TextLink>
+                        </>
+                    ) : (
+                        `${plural(total)}. Highlighted rows don't have a visa type yet.`
+                    )}
+                </p>
             </div>
         </>
     );
