@@ -8,7 +8,38 @@ export function ProfileTemplate({ profile, subtitle, facts, isStaff = false }) {
         <>
 
             <PageHeader title="My Profile" subtitle={subtitle} />
-            <div className="profile-form"></div>
+            <div className="profile-form">
+                <CustomCard title="Profile picture">
+                    <div className="profile-form__picture">
+                        <Avatar
+                            src={profile.avatar_url}
+                            name={profile.full_name}
+                            size="lg"
+                        />
+                        <div className="profile-form__picture-text">
+                            <p className="profile-form__hint profile-form__hint--flush">
+                                JPG, PNG or WebP, up to 2 MB. A square photo
+                                works best.
+                            </p>
+                            <div className="profile-form__picture-actions">
+                                <label
+                                    htmlFor="avatar"
+                                    className="button button--secondary"
+                                >
+                                    <Camera aria-hidden />
+                                    Upload picture
+                                </label>
+                                <input
+                                    id="avatar"
+                                    type="file"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    className="visually-hidden"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </CustomCard>
+            </div>
 
         </>
     );
