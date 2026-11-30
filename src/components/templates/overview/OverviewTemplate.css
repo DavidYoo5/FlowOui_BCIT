@@ -1,0 +1,14 @@
+/* Owner: David */
+/* Block: .client-overview — the client's Overview page (app/client/page.js) */
+.client-overview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Journey + info on the left, notifications on the right (from 1024px) */
+.client-overview__columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
