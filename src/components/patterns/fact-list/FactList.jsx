@@ -2,7 +2,7 @@
 import "./FactList.css";
 
 
-export function FactLst({ facts }) {
+export function FactList({ facts }) {
     return (
 
         <dl className="fact-list">
