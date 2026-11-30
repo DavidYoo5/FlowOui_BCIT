@@ -7,9 +7,12 @@ import {
 } from "@/components/patterns/application-info/ApplicationInfo";
 import { Memo } from "@/components/patterns/memo/Memo";
 import { ProgressCard } from "@/components/patterns/progress-card/ProgressCard";
-import { FileText, ListChecks } from "lucide-react";
+import { FileText, ListChecks, Megaphone } from "lucide-react";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
 import { JourneyStepper } from "@/components/patterns/journey-stepper/JourneyStepper";
+import { CustomList } from "@/components/patterns/data-list/CustomList";
+import { Notice } from "@/components/patterns/notice-status/Notice";
+import { UnreadDot } from "@/components/ui/UnreadDot";
 
 export function OverviewTemplate({
     profile,
@@ -26,6 +29,8 @@ export function OverviewTemplate({
         "validation",
         "applying",
     ];
+
+    const anyUnread = notifications.some((notice) => notice.unread);
 
     return (
         <>
@@ -72,6 +77,30 @@ export function OverviewTemplate({
                             <ApplicationInfo profile={profile} />
                         </CustomCard>
                     </div>
+                    <CustomCard
+                        title={
+                            <>
+                                Latest Notifications
+                                {anyUnread && (
+                                    <UnreadDot label="You have unread notifications" />
+                                )}
+                            </>
+                        }
+                        icon={<Megaphone />}
+                        borderless
+                    >
+                        <CustomList
+                            items={notifications}
+                            emptyMessage="No notifications yet."
+                            renderItem={(notice) => (
+                                // Unread rows are blue ("info"), read ones lime ("success")
+                                <Notice
+                                    {...notice}
+                                    variant={notice.unread ? "info" : "success"}
+                                />
+                            )}
+                        />
+                    </CustomCard>
                 </div>
             </div>
         </>
